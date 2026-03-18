@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        padding: 20px;
+        background: #eef2ee;
+        text-align: center;
+      }
+
+      .dashboard {
+        padding: 30px;
+        background: white;
+        border-radius: 10px;
+        max-width: 500px;
+        margin: auto;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+      h2 {
+        color: #333;
+      }
+      p {
+        font-size: 18px;
+        margin-top: 10px;
+      }
+      button {
+        margin-top: 20px;
+        padding: 10px 20px;
+        background-color: crimson;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+      button:hover {
+        background: darkred;
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+      <h2>Welcome to your Dashboard</h2>
+      <p id="welcome"></p>
+      <button onclick="logout()">LogOut</button>
+    </div>
+
+    <script>
+      const fullname = localStorage.getItem("fullname");
+      const email = localStorage.getItem("email");
+
+      if (fullname) {
+        document.getElementById("welcome").textContent =
+          `Hello, ${fullname}! You have registered with ${email}`;
+      } else {
+        // if no user found redirect back to html page
+        window.location.href = "index.html";
+      }
+
+      function logout() {
+        localStorage.clear();
+        window.location.href = "index.html";
+      }
+    </script>
+  </body>
+</html>
